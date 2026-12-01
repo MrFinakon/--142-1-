@@ -105,9 +105,12 @@ int check_without_rotation(double a, double b, double p, double q, double r, dou
 int check_placement(const double a, const double b, const double p, const double q, const double r, const double s)
 {
     // Перебираем все 4 варианта поворота домов на 90 градусов
-    if (check_without_rotation(a, b, p, q, r, s)) return 1;
-    if (check_without_rotation(a, b, p, q, s, r)) return 1;
-    if (check_without_rotation(a, b, q, p, r, s)) return 1;
-    if (check_without_rotation(a, b, q, p, s, r)) return 1;
+    if (check_without_rotation(a, b, p, q, r, s) ||
+        check_without_rotation(a, b, p, q, s, r) ||
+        check_without_rotation(a, b, q, p, r, s) ||
+        check_without_rotation(a, b, q, p, s, r))
+    {
+        return 1;
+    }
     return 0;
 }
