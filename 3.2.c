@@ -67,7 +67,6 @@ double calculate_sum_n(const int n)
 {
     double min=1.0; //если подставить k=0, то будет 1
     double sum=min;
-
     for (int k=1;k<=n;k++)
     {
         min=-min*(k + 1.0)/((double)k*k);
