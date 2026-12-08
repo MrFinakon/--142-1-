@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
-#include <float.h>
 
 /**
  * @brief считывает с клавиатуры целое значение
@@ -88,6 +87,9 @@ double get_positive_double()
         printf("Ошибка: число e должно быть больше 0\n");
         exit(1);
     }
+    return s;
+}
+
 double calculate_sum_e(const double e)
 {
     double sum=0.0;
