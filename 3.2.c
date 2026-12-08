@@ -88,14 +88,16 @@ double get_positive_double()
         printf("Ошибка: число e должно быть больше 0\n");
         exit(1);
     }
-    return s;
-}
-
 double calculate_sum_e(const double e)
 {
-    double min=1.0;
     double sum=0.0;
-    int k=0;
+    const double a0=1.0;
+    if (fabs(a0)>=e)
+    {
+        sum+=a0;
+    }
+    double min=-2.0; // первый член ряда при k=1:-2
+    int k=1;
     while (fabs(min)>=e)
     {
         sum+=min;
