@@ -34,7 +34,7 @@ double calculate_sum_e(const double e);
  */
 int main()
 {
-    printf("Введите целое неотрицательное число n:\n");
+    printf("Введите целое положительное число n:\n");
     int n=get_positive_int();
     double result=calculate_sum_n(n);
     printf("Сумма первых членов при n=%d: %.4lf\n",n,result);
