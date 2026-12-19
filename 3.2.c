@@ -6,7 +6,7 @@
  * @brief считывает с клавиатуры целое значение
  * @return считанное значение
  */
-int get_non_negative_int();
+int get_positive_int();
 
 /**
  * @brief вычисляет сумму членов k до n
@@ -35,7 +35,7 @@ double calculate_sum_e(const double e);
 int main()
 {
     printf("Введите целое неотрицательное число n:\n");
-    int n=get_non_negative_int();
+    int n=get_positive_int();
     double result=calculate_sum_n(n);
     printf("Сумма первых членов при n=%d: %.4lf\n",n,result);
 
@@ -46,7 +46,7 @@ int main()
     return 0;
 }
 
-int get_non_negative_int()
+int get_positive_int()
 {
     int s=0;
     if (scanf("%d",&s)!=1)
@@ -54,9 +54,9 @@ int get_non_negative_int()
         printf("Ошибка: введите целое число\n");
         exit(1);
     }
-    if (s<0)
+    if (s<=0)
     {
-        printf("Ошибка: число должно быть неотрицательным\n");
+        printf("Ошибка: число должно быть положительным\n");
         exit(1);
     }
     return s;
@@ -66,7 +66,7 @@ double calculate_sum_n(const int n)
 {
     double min=1.0; //если подставить k=0, то будет 1
     double sum=min;
-    for (int k=1;k<=n;k++)
+    for (int k=1;k<n;k++)
     {
         min=-min*(k + 1.0)/((double)k*k);
         sum+=min;
